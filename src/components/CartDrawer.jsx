@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useCart } from "../context/CartContext";
+import { formatPrice } from "../utils/formatPrice";
 
 // Slide-in cart drawer shown from the right side of the screen.
 function CartDrawer() {
@@ -63,8 +64,8 @@ function CartDrawer() {
                   <div className="cart-item-info">
                     <p className="cart-item-title">{item.title}</p>
                     <p className="cart-item-price">
-                      ${item.price.toFixed(2)} × {item.qty} = $
-                      {(item.price * item.qty).toFixed(2)}
+                      {formatPrice(item.price)} × {item.qty} ={" "}
+                      {formatPrice(item.price * item.qty)}
                     </p>
                     <div className="qty-controls">
                       <button onClick={() => decreaseQty(item.id)}>−</button>
@@ -85,7 +86,7 @@ function CartDrawer() {
             <div className="drawer-footer">
               <div className="total-row">
                 <span>Total</span>
-                <span>${totalPrice.toFixed(2)}</span>
+                <span>{formatPrice(totalPrice)}</span>
               </div>
               <button className="btn btn-full" onClick={handleCheckout}>
                 Checkout (Demo)

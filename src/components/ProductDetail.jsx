@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useCart } from "../context/CartContext";
+import { formatPrice } from "../utils/formatPrice";
 
 // Modal that shows the full details of one product.
 function ProductDetail({ product, onClose }) {
@@ -32,7 +33,7 @@ function ProductDetail({ product, onClose }) {
             ★ {product.rating.rate} ({product.rating.count} reviews)
           </p>
           <p className="modal-description">{product.description}</p>
-          <p className="modal-price">${product.price.toFixed(2)}</p>
+          <p className="modal-price">{formatPrice(product.price)}</p>
 
           <div className="qty-row">
             <span>Quantity:</span>

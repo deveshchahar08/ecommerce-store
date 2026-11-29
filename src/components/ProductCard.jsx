@@ -1,4 +1,5 @@
 import { useCart } from "../context/CartContext";
+import { formatPrice } from "../utils/formatPrice";
 
 function ProductCard({ product, onSelect }) {
   const { addToCart } = useCart();
@@ -18,7 +19,7 @@ function ProductCard({ product, onSelect }) {
           ★ {product.rating.rate} ({product.rating.count} reviews)
         </p>
         <div className="product-bottom">
-          <span className="product-price">${product.price.toFixed(2)}</span>
+          <span className="product-price">{formatPrice(product.price)}</span>
           <button
             className="btn btn-small"
             onClick={() => addToCart(product)}
